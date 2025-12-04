@@ -1,4 +1,5 @@
 import math
+import utils
 def is_invalid(id):
     # any sequence of digits appears twice
     if (len(str(id))) == 1:
@@ -27,17 +28,16 @@ def is_invalid(id):
 
 print(is_invalid(10002))
 
-with open("day2_2.in") as f:
-    lines = f.readlines()[0]
-    total = 0
-    for r in lines.split(','):
-        lower = int(r.split('-')[0].strip())
-        upper = int(r.split('-')[1].strip())
-        for i in range(lower,upper+1):
-            if (is_invalid(i)):
-                total += i
+lines = utils.getDay(2).splitlines()[0]
+total = 0
+for r in lines.split(','):
+    lower = int(r.split('-')[0].strip())
+    upper = int(r.split('-')[1].strip())
+    for i in range(lower,upper+1):
+        if (is_invalid(i)):
+            total += i
 
-    print(total)
-    print(total == 4174379265)
-    print(total < 21932258689)
+print(total)
+print(total == 4174379265)
+print(total < 21932258689)
 

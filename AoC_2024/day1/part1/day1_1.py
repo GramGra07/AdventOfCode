@@ -1,3 +1,5 @@
+import utils
+
 fileName = "day1_1.txt"
 file = open(fileName, "r")
 lines = []

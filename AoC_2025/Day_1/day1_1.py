@@ -1,3 +1,5 @@
+import utils
+
 t = 0
 
 start = 50
@@ -17,8 +19,8 @@ def do_work(input, current):
         return current, 1
     return current, 0
 
-with open('day1_1.in') as f:
-    for line in f:
-        current, found = do_work(line, current)
-        t += found
+f = utils.getDay(1).splitlines()
+for line in f:
+    current, found = do_work(line, current)
+    t += found
 print(t)

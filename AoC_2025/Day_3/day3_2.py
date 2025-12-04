@@ -1,3 +1,4 @@
+import utils
 def findJ(bank)->int:
     # find 12 digits that concatonate to the largest number
     maxes = []
@@ -15,11 +16,10 @@ def findJ(bank)->int:
     return int(''.join(maxes))
 
 
-with open("day3_2.in","r") as f:
-    total = 0
-    lines = f.readlines()
-    for line in lines:
-        line = line.strip()
-        if line:total+=findJ(line)
-    print(total == 3121910778619)
-    print(total)
+lines = utils.getDay(3).splitlines()
+total = 0
+for line in lines:
+    line = line.strip()
+    if line:total+=findJ(line)
+print(total == 3121910778619)
+print(total)
