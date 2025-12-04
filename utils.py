@@ -8,5 +8,8 @@ def assertion(number,target, targetName):
     color = Fore.GREEN if (isEqual and isInt) else Fore.RED
     print(f'{color}Is Number {isInt}; {targetName}: {isEqual}{Style.RESET_ALL}')
 
-def getDay(day):
+def getDay(day,useDemo = False,demo=''):
+    if demo and useDemo:
+        with open(demo,'r') as f:
+            return f.read()
     return aoc_lube.fetch(datetime.date.today().year, day)
