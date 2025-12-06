@@ -1,0 +1,35 @@
+BasedOnStyle: Google
+IndentWidth: 4
+TabWidth: 4
+ContinuationIndentWidth: 4
+UseTab: ForIndentation
+
+ColumnLimit: 100
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: false
+AllowShortIfStatementsOnASingleLine: false
+
+BraceWrapping:
+  AfterFunction: true
+SeparateDefinitionBlocks: Always
+
+IndentAccessModifiers: true
+
+PointerAlignment: Right 
+DerivePointerAlignment: false
+
+SpacesInParentheses: false
+SpaceBeforeParens: ControlStatements
+IndentCaseLabels: true
+
+SortIncludes: true
+IncludeCategories:
+  - Regex: '"*.h"'
+    Priority: 1
+  - Regex: '"*.hpp'
+    Priority: 2
+  - Regex: '<*>'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 4
+
