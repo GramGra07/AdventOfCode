@@ -9,8 +9,6 @@ total = 0
 for line in lines[1:]:
     nextActiveBeam = collections.defaultdict(int)
     for col,cnt in list(activeBeams.items()):
-        if col < 0 or col >= len(lines):
-            continue
         char = line[col]
         if char == '.':
             nextActiveBeam[col] += cnt
@@ -23,4 +21,3 @@ total = sum(activeBeams.values())
 print(sum(activeBeams.values()))
 utils.assertion(total,40,'demo')
 utils.assertion(total,48021610271997,'past')
-# first try as well!
