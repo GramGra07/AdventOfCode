@@ -1,0 +1,32 @@
+YEAR ?= 2026
+RUN := PYTHONPATH=. /usr/bin/python3
+
+define boiler
+	@if test ! -e AoC_$(YEAR)/Day_$1/day$1_1.py; then printf 'import utils\nlines = utils.getDay($1, False, "day$1_1_demo.in").splitlines()\n' > AoC_$(YEAR)/Day_$1/day$1_1.py; fi
+	@if test ! -e AoC_$(YEAR)/Day_$1/day$1_2.py; then printf 'import utils\nlines = utils.getDay($1, False, "day$1_2_demo.in").splitlines()\n' > AoC_$(YEAR)/Day_$1/day$1_2.py; fi
+endef
+
+.PHONY: files% day% submit submit%
+
+files%:
+	@echo "Creating files for day $*..."
+	@mkdir -p AoC_$(YEAR)/Day_$*
+	$(call boiler,$*)
+
+day%: files%
+	@echo "Running code for day $*..."
+	@if test -f AoC_$(YEAR)/Day_$*/day$*_1.py; then $(RUN) ./AoC_$(YEAR)/Day_$*/day$*_1.py; fi
+	@if test -f AoC_$(YEAR)/Day_$*/day$*_2.py; then $(RUN) ./AoC_$(YEAR)/Day_$*/day$*_2.py; fi
+
+submit:
+	$(if $(DAY),,$(error DAY is required))
+	$(if $(PART),,$(error PART is required))
+	$(MAKE) submit$(DAY) PART=$(PART)
+
+submit%: files%
+	$(if $(PART),,$(error PART is required))
+	@echo "Running part $(PART) for day $*..."
+	@answer="$$( $(RUN) ./AoC_$(YEAR)/Day_$*/day$*_$(PART).py | grep -E '^[0-9]+$$' | tail -n 1 )"; \
+		if test -z "$$answer"; then echo "No numeric answer produced by AoC_$(YEAR)/Day_$*/day$*_$(PART).py" >&2; exit 1; fi; \
+		echo "Submitting $$answer"; \
+		PYTHONPATH=. /usr/bin/python3 -c 'import sys; from aoc_lube import submit; submit(int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), lambda: int(sys.argv[4]))' "$(YEAR)" "$*" "$(PART)" "$$answer"
