@@ -4,8 +4,8 @@ YEAR ?= 2026
 RUN := PYTHONPATH=. /usr/bin/python3
 
 define boiler
-	@if test ! -e AoC_$(YEAR)/Day_$1/day$1_1.py; then printf 'import utils\nlines = utils.getDay($1, False, "AoC_$(YEAR)/Day_$1/day$1_1_demo.in").splitlines()\n' > AoC_$(YEAR)/Day_$1/day$1_1.py; fi
-	@if test ! -e AoC_$(YEAR)/Day_$1/day$1_2.py; then printf 'import utils\nlines = utils.getDay($1, False, "AoC_$(YEAR)/Day_$1/day$1_2_demo.in").splitlines()\n' > AoC_$(YEAR)/Day_$1/day$1_2.py; fi
+	@if test ! -e AoC_$(YEAR)/Day_$1/day$1_1.py; then printf 'import utils\nlines = utils.getDay($1, False, "AoC_$(YEAR)/Day_$1/day$1_1_demo.in").splitlines()\n\n\nutils.assertion(result,$1,1,$(YEAR))' > AoC_$(YEAR)/Day_$1/day$1_1.py; fi
+	@if test ! -e AoC_$(YEAR)/Day_$1/day$1_2.py; then printf 'import utils\nlines = utils.getDay($1, False, "AoC_$(YEAR)/Day_$1/day$1_2_demo.in").splitlines()\n\n\nutils.assertion(result,$1,2,$(YEAR))' > AoC_$(YEAR)/Day_$1/day$1_2.py; fi
 endef
 
 .PHONY: files% day% submit submit%
@@ -17,9 +17,11 @@ files%:
 
 day%: files%
 	@echo "Running code for day $*..."
-	@touch AoC_$(YEAR)/Day_$*/day$*_1_demo.in AoC_$(YEAR)/Day_$*/day$*_2_demo.in
+	@touch AoC_$(YEAR)/Day_$*/day$*_1_demo.in AoC_$(YEAR)/Day_$*/day$*_2_demo.in AoC_$(YEAR)/Day_$*/day$*_1_ans.in AoC_$(YEAR)/Day_$*/day$*_2_ans.in
 	@if test -f AoC_$(YEAR)/Day_$*/day$*_1.py; then $(RUN) ./AoC_$(YEAR)/Day_$*/day$*_1.py; fi
+	@cat AoC_$(YEAR)/Day_$*/day$*_1_assert.out
 	@if test -f AoC_$(YEAR)/Day_$*/day$*_2.py; then $(RUN) ./AoC_$(YEAR)/Day_$*/day$*_2.py; fi
+	@cat AoC_$(YEAR)/Day_$*/day$*_2_assert.out
 
 submit:
 	$(if $(DAY),,$(error DAY is required))
