@@ -11,7 +11,6 @@ def assertion(number,day,part,year):
     isInt = isinstance(number,int)
     isEqual = number == target
     status = '!=' if not isEqual else '=='
-    
     # color = Fore.GREEN if (isEqual and isInt) else Fore.RED
     result = 'Pass' if (isEqual and isInt) else 'Fail'
     with open(out, "w") as f:
@@ -22,5 +21,6 @@ def getDay(day,useDemo = False,demo=''):
         with open(demo,'r') as f:
             return f.read()
     return aoc_lube.fetch(datetime.date.today().year, day)
+
 def countdown(day):
     return aoc_lube.fetch(datetime.date.today().year, day)
