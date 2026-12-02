@@ -22,3 +22,5 @@ def getDay(day,useDemo = False,demo=''):
         with open(demo,'r') as f:
             return f.read()
     return aoc_lube.fetch(datetime.date.today().year, day)
+def countdown(day):
+    return aoc_lube.fetch(datetime.date.today().year, day)
