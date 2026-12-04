@@ -5,9 +5,12 @@ init(autoreset=True)
 def assertion(number,day,part,year):
     out = f'AoC_{year}/Day_{day}/day{day}_{part}_assert.out'
     inf = f'AoC_{year}/Day_{day}/day{day}_{part}_ans.in'
-    target = 0
+    target = None
     with open (inf,"r")as f:
-        target = int(f.readline())
+        line = f.readline()
+        print(not line)
+        if line:
+            target = int(line)
     isInt = isinstance(number,int)
     isEqual = number == target
     status = '!=' if not isEqual else '=='
