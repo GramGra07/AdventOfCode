@@ -3,6 +3,8 @@ import math
 from collections import deque
 lines = utils.getDay(5, False, "AoC_2026/Day_5/day5_2_demo.in").splitlines()
 result = 0
+# idea here is to start at 0 (the first of the to visit), apply every possible key, 
+# add the result of all possible keys to the list to visit and recurse
 def exceeds(i):
     return len(str(i)) > 4
 def apply(command, i):
