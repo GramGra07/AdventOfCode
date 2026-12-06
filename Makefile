@@ -28,6 +28,7 @@ countdown%:
 submit:
 	$(if $(DAY),,$(error DAY is required))
 	$(if $(PART),,$(error PART is required))
+	@ruff format AoC_$(YEAR)/Day_$(DAY)/*.py
 	$(MAKE) submit$(DAY) PART=$(PART)
 
 submit%: files%

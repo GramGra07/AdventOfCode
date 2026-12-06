@@ -8,16 +8,14 @@ def assertion(number,day,part,year):
     target = None
     with open (inf,"r")as f:
         line = f.readline()
-        print(not line)
         if line:
-            target = int(line)
-    isInt = isinstance(number,int)
+            target = line
     isEqual = number == target
     status = '!=' if not isEqual else '=='
     # color = Fore.GREEN if (isEqual and isInt) else Fore.RED
-    result = 'Pass' if (isEqual and isInt) else 'Fail'
+    result = 'Pass' if isEqual else 'Fail'
     with open(out, "w") as f:
-        print(f'[{result}] Is Number {isInt}; {number} {status} {target}',file=f)
+        print(f'[{result}] {number} {status} {target}',file=f)
 
 def getDay(day,useDemo = False,demo=''):
     if demo and useDemo:
